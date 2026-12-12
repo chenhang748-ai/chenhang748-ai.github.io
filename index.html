@@ -1,7 +1,7 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark"><title>玩机资源库</title>
-<script src="d1.js"></script><script src="d2.js"></script><script src="d3.js"></script><script src="d4.js"></script>
+<script src="d1.js"></script><script src="d2.js"></script><script src="d3.js"></script><script src="d4.js"></script><script src="d5.js"></script>
 <script src="codes.js"></script>
 <style>
 :root{--bg:#f4f5f7;--card:#fff;--ink:#16181c;--sub:#5f646d;--line:#e3e5ea;--acc:#0b62d6;--gold:#a8791f;--chip:#eaeef4}
@@ -28,7 +28,6 @@ input{width:100%;padding:11px 13px;border-radius:12px;border:1px solid var(--lin
 .sh{position:fixed;inset:0;background:#0007;z-index:50;display:none;align-items:flex-end}.sh.on{display:flex}
 .si{background:var(--card);width:100%;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:18px 16px calc(20px + env(safe-area-inset-bottom))}
 .si h3{margin:0 0 6px;font-size:18px}.hint{font-size:12.5px;color:var(--sub);line-height:1.7}
-.tc{border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin:8px 0;background:var(--card)}
 .foot{color:var(--sub);font-size:11.5px;text-align:center;margin:22px 0 6px;line-height:1.8}
 h2.sec{font-size:16.5px;margin:24px 0 8px}
 .btn{border:0;border-radius:8px;padding:6px 0;font-size:11.5px;font-weight:650;cursor:pointer;white-space:nowrap;display:block;width:100%}
@@ -46,7 +45,7 @@ h2.sec{font-size:16.5px;margin:24px 0 8px}
 .cscard{background:linear-gradient(135deg,#07c160,#0aa653);color:#fff;border-radius:15px;padding:15px 16px;margin:12px 0}
 .cscard b{font-size:16px;letter-spacing:.5px}.cscard p{margin:4px 0 0;font-size:12.5px;opacity:.92}
 </style></head><body><div class="w">
-<h1>玩机资源库</h1><p class="sub">iOS 应用 · 工具 · 游戏 · 影音 · 共 <b id="cnt">1,768</b> 个安装包，持续更新</p>
+<h1>玩机资源库</h1><p class="sub">iOS 应用 · 工具 · 游戏 · 影音 · 共 <b id="cnt">1,768</b> 个资源，持续更新</p>
 <div class="st" id="st"></div>
 
 <div class="vip" id="vipbar">
@@ -70,14 +69,13 @@ h2.sec{font-size:16.5px;margin:24px 0 8px}
   <ol class="steps">
     <li>付款后加客服微信 <b>18471797449</b>，把订单号发过去，拿激活码</li>
     <li>点顶部「输入激活码」填进去，全站解锁</li>
-    <li>任意商品点「下载」，自动开始下载 <b>.ipa</b> 安装包</li>
-    <li>用 AirSign 或 SideStore 签名（自己的 Apple ID，免费）</li>
-    <li>签名后安装，回主屏幕打开即可；7 天到期再签一次，数据不丢</li>
+    <li>任意资源点「下载」，自动开始下载安装包</li>
+    <li>用签名工具（AirSign / 轻松签 / SideStore）签名，自己的 Apple ID 免费</li>
+    <li>签名后安装，回主屏幕打开；7 天到期再签一次，数据不丢</li>
   </ol>
 </div>
 
-<h2 class="sec">🧰 常用工具</h2><div id="tl"></div>
-<p class="foot">共 1,768 个安装包 · 持续更新 · 虚拟商品售出不退<br>客服微信 <b>18471797449</b>　QQ <b>1586440111</b></p>
+<p class="foot">共 1,896 个资源 · 持续更新 · 虚拟商品售出不退<br>客服微信 <b>18471797449</b>　QQ <b>1586440111</b></p>
 </div>
 
 <div class="sh" id="pay">
@@ -103,7 +101,7 @@ h2.sec{font-size:16.5px;margin:24px 0 8px}
 <div class="sh" id="codesh">
   <div class="si">
     <h3>输入激活码</h3>
-    <p class="hint">付款后加微信 <b>18471797449</b> 拿码，一个码解锁全站 1,768 个安装包。</p>
+    <p class="hint">付款后加微信 <b>18471797449</b> 拿码，一个码解锁全站。</p>
     <div class="codein">
       <input id="codein2" placeholder="DK-XXXX-XXXX" autocapitalize="characters" autocomplete="off">
       <button class="btn b2" style="width:80px;padding:11px 0" id="unlock2">解锁</button>
@@ -118,7 +116,7 @@ const $=s=>document.querySelector(s);
 const K=['game','tool','media','social','photo','util','other'];
 const KN=['🎮 游戏','🔧 工具','▶️ 影音','💬 社交','📷 影像','⚙️ 效率','📦 其他'];
 const CLR=['linear-gradient(135deg,#f76707,#f59f00)','linear-gradient(135deg,#1971c2,#4dabf7)','linear-gradient(135deg,#a61e4d,#e64980)','linear-gradient(135deg,#2b8a3e,#51cf66)','linear-gradient(135deg,#5f3dc4,#9775fa)','linear-gradient(135deg,#0b7285,#22b8cf)','linear-gradient(135deg,#495057,#868e96)'];
-const RAW=[].concat(window.D1||[],window.D2||[],window.D3||[],window.D4||[]);
+const RAW=[].concat(window.D1||[],window.D2||[],window.D3||[],window.D4||[],window.D5||[]);
 const R=RAW.map(([n,k,p])=>({n,k,p}));
 let VIP=localStorage.getItem('dk_vip')==='1';
 const HASHES=window.VALID_HASHES||[];
@@ -158,7 +156,7 @@ function draw(){
     +'<div><b>'+((cnt[2]||0)+(cnt[5]||0)+(cnt[4]||0))+'</b><span>影音影像</span></div>';
   $('#vipbar').className='vip'+(VIP?' on':'');
   $('#vtitle').textContent=VIP?'已解锁全站':'未解锁';
-  $('#vsub').textContent=VIP?'全部 '+R.length+' 个安装包可直接下载':'付款后加微信 18471797449 拿激活码';
+  $('#vsub').textContent=VIP?'全部 '+R.length+' 个资源可直接下载':'付款后加微信 18471797449 拿激活码';
   $('#vbtn').textContent=VIP?'已激活':'输入激活码';
   $('#pb').innerHTML='<i>通用 ¥3</i><i>影音 ¥4</i><i>效率 ¥4</i><i>影像 ¥5</i><i>社交 ¥6</i><i>游戏 ¥8</i><i>工具 ¥9.9</i><i style="background:#a8791f;color:#fff">全站 ¥49</i>';
   const ks=['all','game','tool','media','social','photo','util','other'];
@@ -166,7 +164,6 @@ function draw(){
     const n=k==='all'?R.length:R.filter(r=>K[r.k]===k).length;
     const e=document.createElement('b');e.className=F.k===k?'on':'';e.textContent=(k==='all'?'全部':KN[K.indexOf(k)])+' '+n;
     e.onclick=()=>{F.k=k;shown=0;$('#ls').innerHTML='';draw();};$('#ch').appendChild(e);});
-  $('#tl').innerHTML='';
   pool=R.filter(mt);shown=0;$('#ls').innerHTML='';more();
 }
 function mt(r){if(F.k!=='all'&&K[r.k]!==F.k)return 0;
