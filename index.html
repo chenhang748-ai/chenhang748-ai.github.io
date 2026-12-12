@@ -40,11 +40,11 @@ h2.sec{font-size:16.5px;margin:24px 0 8px}
 <h1>玩机资源库</h1><p class="sub">iOS · 逐条判定能不能装 · 付款后解锁下载 · 单件 ¥3 起</p>
 <div class="st" id="st"></div>
 <div class="card"><b>定价</b><div class="pb" id="pb"></div>
-<p class="hint" style="margin:9px 0 0">点「购买」→ 扫码付款 → 点「我已付款」→ 解锁两个下载按钮。全站打包 ¥49。</p></div>
+<p class="hint" style="margin:9px 0 0">点「购买」→ 扫码付款 → 点「我已付款」→ 解锁下载按钮。全站打包 ¥49。</p></div>
 <div class="sb"><input id="q" type="search" placeholder="搜名称、功能：微信 / 塔防 / 修图 / 定位"><div class="ch" id="ch"></div></div>
 <div id="ls"></div><button class="more" id="mo">加载更多</button>
 <h2 class="sec">🧰 工具与教程</h2><div id="tl"></div>
-<p class="foot">本站精选 140 条 · 完整 1,768 条见夸克合集「苹果 IOS 软件」<br>虚拟商品售出不退 · 自签 7 天到期需续签</p>
+<p class="foot">全站 1,768 个安装包 · 持续更新<br>虚拟商品售出不退 · 自签 7 天到期需续签</p>
 </div>
 <div class="cart" id="cart"><div class="ci"><div class="s"><b id="tt">¥0</b><span id="cn">已选 0 件</span></div>
 <button class="btn b1" style="width:auto;margin:0;padding:8px 14px" id="cl">清空</button><button class="btn b3" style="width:auto;margin:0;padding:8px 14px" id="py">去付款</button></div></div>
@@ -76,7 +76,7 @@ const $=s=>document.querySelector(s),Q='https://pan.quark.cn/s/5c74d48f8a36';
 const R=JSON.parse(document.getElementById('data').textContent);
 const CLR={game:'linear-gradient(135deg,#f76707,#f59f00)',tool:'linear-gradient(135deg,#1971c2,#4dabf7)',media:'linear-gradient(135deg,#a61e4d,#e64980)',social:'linear-gradient(135deg,#2b8a3e,#51cf66)',photo:'linear-gradient(135deg,#5f3dc4,#9775fa)',util:'linear-gradient(135deg,#0b7285,#22b8cf)',other:'linear-gradient(135deg,#495057,#868e96)'};
 const NM={all:'全部',ok:'✅ 能用',risk:'⚠️ 有坑',no:'❌ 装不了',game:'🎮 游戏',tool:'🔧 工具',media:'▶️ 影音',social:'💬 社交',photo:'📷 影像',util:'⚙️ 效率',other:'📦 其他'};
-const T=[['AirSign 本机签名','ok','中文 IPA 签名工具，不用电脑，自带无线配对','https://github.com/'],['SideStore / SideInstaller','ok','用自己 Apple ID 自签，iOS 27 最稳的路子','https://sideinstaller.net/install.html'],['Swipt 跳过开屏广告','ok','自动点掉开屏广告的跳过按钮，需配对 + 回环 VPN','https://github.com/swipt-automation/swipt/releases'],['LiveContainer','ok','免签名跑 IPA，配合 SideStore','https://github.com/LiveContainer/LiveContainer'],['AdGuard DNS 描述文件','ok','系统级 DNS 去广告，拦穿山甲/广点通域名','https://adguard-dns.io/']];
+const T=[['安装包签名工具','ok','用你自己的 Apple ID 给下载的 .ipa 签名，免费，7 天续签一次','https://sideinstaller.net/install.html'],['LiveContainer','ok','免签名运行 IPA，配合签名工具使用','https://github.com/LiveContainer/LiveContainer'],['Swipt 跳广告','ok','自动点掉 App 开屏广告的跳过按钮','https://github.com/swipt-automation/swipt/releases'],['DNS 去广告描述文件','ok','系统级拦广告域名，App 内横幅和插屏也能挡','https://adguard-dns.io/']];
 let F={k:'all',q:''},shown=0,pool=[],cart=JSON.parse(localStorage.getItem('dkc')||'[]');
 let OWNED=JSON.parse(localStorage.getItem('dk_owned')||'[]');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -109,7 +109,7 @@ function draw(){
     const n=k==='all'?R.length:(['ok','risk','no'].includes(k)?R.filter(r=>r[3]===k).length:R.filter(r=>r[5]===k).length);
     const e=document.createElement('b');e.className=F.k===k?'on':'';e.textContent=NM[k]+' '+n;
     e.onclick=()=>{F.k=k;shown=0;$('#ls').innerHTML='';draw();};$('#ch').appendChild(e);});
-  $('#tl').innerHTML=T.map(t=>'<div class="tc"><div style="display:flex;justify-content:space-between;gap:8px;font-weight:650;font-size:14px"><span>'+esc(t[0])+'</span><span style="color:#0f7b3f;font-size:10px">✅ 能用</span></div><p class="hint" style="margin:5px 0"><b>作用：</b>'+esc(t[2])+'</p><a class="btn b1" style="text-decoration:none;text-align:center;padding:8px" href="'+t[3]+'" target="_blank" rel="noopener">打开资源</a></div>').join('');
+  $('#tl').innerHTML=T.map(t=>'<div class="tc"><div style="display:flex;justify-content:space-between;gap:8px;font-weight:650;font-size:14px"><span>'+esc(t[0])+'</span><span style="color:#0f7b3f;font-size:10px">✅ 能用</span></div><p class="hint" style="margin:5px 0"><b>作用：</b>'+esc(t[2])+'</p><a class="btn b1" style="text-decoration:none;text-align:center;padding:8px" href="'+t[3]+'" target="_blank" rel="noopener">打开</a></div>').join('');
   pool=R.filter(mt);shown=0;$('#ls').innerHTML='';more();paint();}
 function mt(r){if(['ok','risk','no'].includes(F.k)){if(r[3]!==F.k)return 0}else if(F.k!=='all'&&r[5]!==F.k)return 0;
   if(F.q){const q=F.q.toLowerCase();if(!(r[0].toLowerCase().includes(q)||r[1].toLowerCase().includes(q)||r[4].toLowerCase().includes(q)))return 0}return 1;}
@@ -127,8 +127,10 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('button[data-a]'); if(!b)return;
   const r=R[+b.dataset.i];
   if(b.dataset.a==='buy')openPay('item','购买：'+r[0],r[6],[r[0]]);
-  else if(b.dataset.a==='d'){try{navigator.clipboard.writeText(r[2])}catch(_){}b.textContent='已复制';setTimeout(()=>b.textContent='下载',1500);window.open(Q,'_blank');}
-  else if(b.dataset.a==='p'){try{navigator.clipboard.writeText(r[2])}catch(_){}b.textContent='已复制';setTimeout(()=>b.textContent='复制路径',1500);}
+  else if(b.dataset.a==='d'){try{navigator.clipboard.writeText(r[2])}catch(_){}
+    window.open('go.html?f='+encodeURIComponent(r[2]),'_blank');}
+  else if(b.dataset.a==='p'){try{navigator.clipboard.writeText(r[2])}catch(_){}
+    b.textContent='已复制';setTimeout(()=>b.textContent='复制路径',1500);}
   else if(b.dataset.a==='add'){if(!cart.find(x=>x[0]===r[0]))cart.push([r[0],r[6],r[2]]);localStorage.setItem('dkc',JSON.stringify(cart));paint();}
 });
 $('#pclose').onclick=()=>$('#pay').classList.remove('on');
