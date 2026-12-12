@@ -82,6 +82,8 @@ h2.sec{font-size:16px;margin:22px 0 8px;display:flex;align-items:center;gap:6px}
 .dt-price{font-size:24px;font-weight:750;color:var(--gold);margin:10px 0}
 .ic{display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;text-align:center;overflow:hidden}
 .ic img{width:100%;height:100%;object-fit:cover;display:block}
+.ic:not(:has(img)){animation:pl 1.4s ease-in-out infinite}
+@keyframes pl{0%,100%{opacity:1}50%{opacity:.55}}
 </style></head><body><div class="w">
 <h1>玩机资源库</h1><p class="sub">iOS 应用 · 工具 · 游戏 · 影音 · 共 <b id="cnt">1,896</b> 个资源，持续更新</p>
 
@@ -249,7 +251,7 @@ function enqueue(el,name){
   queue.push({el,name});pump();
 }
 async function pump(){
-  if(running>=3||!queue.length)return;
+  if(running>=6||!queue.length)return;
   const j=queue.shift();running++;
   try{
     const u=await lookup(j.name);
@@ -355,4 +357,8 @@ $('#unlock').onclick=async()=>{const ok=await tryCode($('#codein').value);$('#co
 $('#unlock2').onclick=async()=>{const ok=await tryCode($('#codein2').value);$('#codemsg2').textContent=ok?'':'激活码不正确，检查后重试';};
 document.getElementById('ntc').textContent+=document.getElementById('ntc').textContent;
 draw();
+setTimeout(()=>{
+  const list=[...document.querySelectorAll('#ls .ic[data-n]')].slice(0,60);
+  list.forEach(el=>{if(!el.dataset.pre){el.dataset.pre='1';enqueue(el,el.dataset.n);}});
+},300);
 </script></body></html>
