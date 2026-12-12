@@ -43,17 +43,25 @@ h2.sec{font-size:16.5px;margin:24px 0 8px}
 .steps{counter-reset:s;padding-left:0;list-style:none;margin:6px 0}
 .steps li{counter-increment:s;position:relative;padding-left:26px;margin:7px 0;font-size:13px;color:var(--sub);line-height:1.6}
 .steps li::before{content:counter(s);position:absolute;left:0;top:1px;width:18px;height:18px;border-radius:50%;background:var(--acc);color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.cscard{background:linear-gradient(135deg,#07c160,#0aa653);color:#fff;border-radius:15px;padding:15px 16px;margin:12px 0}
+.cscard b{font-size:16px;letter-spacing:.5px}
+.cscard p{margin:4px 0 0;font-size:12.5px;opacity:.92}
 </style></head><body><div class="w">
 <h1>玩机资源库</h1><p class="sub">iOS · 1,768 个安装包逐个判定能不能装 · 付款后发码解锁</p>
 <div class="st" id="st"></div>
 
 <div class="vip" id="vipbar">
-  <div style="flex:1"><b id="vtitle">未解锁</b><p id="vsub">付款后联系客服拿激活码，一个码解锁全站</p></div>
+  <div style="flex:1"><b id="vtitle">未解锁</b><p id="vsub">付款后加微信拿激活码，一个码解锁全站</p></div>
   <button id="vbtn">输入激活码</button>
 </div>
 
+<div class="cscard">
+  <b>客服微信：18471797449</b>
+  <p>QQ：1586440111　·　付款后把订单号截图发过来，马上给你发激活码</p>
+</div>
+
 <div class="card"><b>定价</b><div class="pb" id="pb"></div>
-<p class="hint" style="margin:9px 0 0">点任意商品「购买」→ 扫码付款（备注订单号）→ 找客服要激活码 → 输入后全站解锁。</p></div>
+<p class="hint" style="margin:9px 0 0">点任意商品「购买」→ 扫码付款（备注订单号）→ 加客服要激活码 → 输入后全站解锁。</p></div>
 
 <div class="sb"><input id="q" type="search" placeholder="搜名称、功能：微信 / 塔防 / 修图 / 定位"><div class="ch" id="ch"></div></div>
 <div id="ls"></div><button class="more" id="mo">加载更多</button>
@@ -61,16 +69,16 @@ h2.sec{font-size:16.5px;margin:24px 0 8px}
 <h2 class="sec">📖 买完怎么用</h2>
 <div class="card">
   <ol class="steps">
-    <li>付款后拿到激活码，点顶部「输入激活码」，填进去解锁全站</li>
-    <li>任意商品点「下载」，会自动开始下载 <b>.ipa</b> 安装包</li>
-    <li>把 .ipa 用 AirSign 或 SideStore 签名（自己的 Apple ID，免费）</li>
-    <li>签名后安装，回主屏幕打开即可</li>
-    <li>免费证书 7 天到期，到期前再签一次，数据不丢</li>
+    <li>付款后加客服微信 <b>18471797449</b>，把订单号发过去，拿激活码</li>
+    <li>点顶部「输入激活码」填进去，全站解锁</li>
+    <li>任意商品点「下载」，自动开始下载 <b>.ipa</b> 安装包</li>
+    <li>用 AirSign 或 SideStore 签名（自己的 Apple ID，免费）</li>
+    <li>签名后安装，回主屏幕打开即可；7 天到期再签一次，数据不丢</li>
   </ol>
 </div>
 
 <h2 class="sec">🧰 工具与教程</h2><div id="tl"></div>
-<p class="foot">全站 1,768 个安装包 · 持续更新 · 虚拟商品售出不退<br>客服微信／QQ：<b>待填写</b></p>
+<p class="foot">全站 1,768 个安装包 · 持续更新 · 虚拟商品售出不退<br>客服微信 <b>18471797449</b>　QQ <b>1586440111</b></p>
 </div>
 
 <div class="sh" id="pay">
@@ -82,7 +90,8 @@ h2.sec{font-size:16.5px;margin:24px 0 8px}
       <div id="qrfallback" style="display:none;padding:26px 10px;color:#888;font-size:13px;line-height:1.8">收款码加载中…</div>
       <div style="font-size:12.5px;color:#666;margin-top:10px">支付宝扫码付款 · 张牧之（*航）</div>
     </div>
-    <p class="hint"><b>付款时备注订单号：</b><span class="ordno" id="pord">—</span><br>付完把订单号发给客服，客服回你一个激活码，填在下面。</p>
+    <p class="hint"><b>付款时备注订单号：</b><span class="ordno" id="pord">—</span><br>
+    付完加微信 <b>18471797449</b>（或 QQ 1586440111），把订单号发过去拿激活码。</p>
     <div class="codein">
       <input id="codein" placeholder="DK-XXXX-XXXX" autocapitalize="characters" autocomplete="off">
       <button class="btn b2" style="width:80px;padding:11px 0" id="unlock">解锁</button>
@@ -97,7 +106,7 @@ h2.sec{font-size:16.5px;margin:24px 0 8px}
 <div class="sh" id="codesh">
   <div class="si">
     <h3>输入激活码</h3>
-    <p class="hint">付款后找客服要码，一个码解锁全站全部 1,768 个安装包。</p>
+    <p class="hint">付款后加微信 <b>18471797449</b> 拿码，一个码解锁全站全部 1,768 个安装包。</p>
     <div class="codein">
       <input id="codein2" placeholder="DK-XXXX-XXXX" autocapitalize="characters" autocomplete="off">
       <button class="btn b2" style="width:80px;padding:11px 0" id="unlock2">解锁</button>
@@ -159,7 +168,7 @@ function draw(){
   $('#st').innerHTML='<div><b>'+R.length+'</b><span>本站条目</span></div><div><b style="color:#0f7b3f">'+ok+'</b><span>能用</span></div><div><b style="color:#8a6410">'+rk+'</b><span>有坑</span></div><div><b style="color:#b02a2a">'+no+'</b><span>装不了</span></div>';
   $('#vipbar').className='vip'+(VIP?' on':'');
   $('#vtitle').textContent=VIP?'已解锁全站':'未解锁';
-  $('#vsub').textContent=VIP?'全部 '+R.length+' 个安装包可直接下载':'付款后联系客服拿激活码，一个码解锁全站';
+  $('#vsub').textContent=VIP?'全部 '+R.length+' 个安装包可直接下载':'付款后加微信 18471797449 拿激活码';
   $('#vbtn').textContent=VIP?'已激活':'输入激活码';
   $('#pb').innerHTML='<i>通用 ¥3</i><i>影音 ¥4</i><i>效率 ¥4</i><i>影像 ¥5</i><i>社交 ¥6</i><i>游戏 ¥8</i><i>工具 ¥9.9</i><i style="background:#a8791f;color:#fff">全站 ¥49</i>';
   const ks=['all','ok','risk','no','game','tool','media','social','photo','util','other'];
@@ -189,15 +198,7 @@ document.addEventListener('click',e=>{
 $('#vbtn').onclick=()=>{if(VIP)return;$('#codemsg2').textContent='';$('#codesh').classList.add('on');};
 $('#cclose').onclick=()=>$('#codesh').classList.remove('on');
 $('#pclose').onclick=()=>$('#pay').classList.remove('on');
-$('#unlock').onclick=async()=>{
-  const ok=await tryCode($('#codein').value);
-  $('#codemsg').textContent=ok?'':'激活码不正确，检查大小写或联系客服';
-  if(ok){$('#pay').classList.remove('on');}
-};
-$('#unlock2').onclick=async()=>{
-  const ok=await tryCode($('#codein2').value);
-  $('#codemsg2').textContent=ok?'':'激活码不正确，检查大小写或联系客服';
-  if(ok){$('#codesh').classList.remove('on');}
-};
+$('#unlock').onclick=async()=>{const ok=await tryCode($('#codein').value);$('#codemsg').textContent=ok?'':'激活码不正确，检查后重试或联系客服';if(ok)$('#pay').classList.remove('on');};
+$('#unlock2').onclick=async()=>{const ok=await tryCode($('#codein2').value);$('#codemsg2').textContent=ok?'':'激活码不正确，检查后重试或联系客服';if(ok)$('#codesh').classList.remove('on');};
 draw();
 </script></body></html>
