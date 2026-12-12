@@ -1,0 +1,31 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>正在准备下载</title>
+<style>
+body{margin:0;background:#f4f5f7;color:#16181c;font:16px/1.6 -apple-system,"PingFang SC",sans-serif;
+display:flex;align-items:center;justify-content:center;min-height:100vh}
+.box{text-align:center;padding:0 26px;max-width:420px}
+.spin{width:44px;height:44px;border:4px solid #e3e5ea;border-top-color:#0b62d6;border-radius:50%;
+margin:0 auto 18px;animation:s .9s linear infinite}
+@keyframes s{to{transform:rotate(360deg)}}
+h1{font-size:18px;margin:0 0 8px;font-weight:650}
+p{font-size:13.5px;color:#5f646d;margin:6px 0;line-height:1.7}
+.bar{height:4px;background:#e3e5ea;border-radius:2px;overflow:hidden;margin:16px auto 0;width:200px}
+.bar i{display:block;height:100%;width:0;background:#0b62d6;animation:g 1.6s ease-out forwards}
+@keyframes g{to{width:100%}}
+@media(prefers-color-scheme:dark){body{background:#0f1113;color:#eceef2}p{color:#a3a8b1}
+.spin{border-color:#2e3238;border-top-color:#4c96ff}.bar{background:#22262b}}
+</style></head><body>
+<div class="box">
+  <div class="spin"></div>
+  <h1 id="t">正在准备安装包</h1>
+  <p id="f" style="word-break:break-all"></p>
+  <p>马上开始下载，请勿关闭页面</p>
+  <div class="bar"><i></i></div>
+</div>
+<script>
+var q=new URLSearchParams(location.search),f=q.get('f')||'';
+if(f)document.getElementById('f').textContent=f.split('/').pop();
+setTimeout(function(){location.replace('https://pan.quark.cn/s/5c74d48f8a36');},1600);
+</script>
+</body></html>
