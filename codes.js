@@ -1,1 +1,1 @@
-window.VALID_HASHES=["a1b7e2b0b1a59e0b0f6f8d3f0e1c0e0a4b1f5a2c8d9e7f6a5b4c3d2e1f0a9b8c","c6d8e4f2a1b3c5d7e9f0a2b4c6d8e0f1a3b5c7d9e1f3a5b7c9d1e3f5a7b9c1d3"];
+window.VALID_HASHES=["2e35cd52c93c550f","4151d1b49805de4a","699a6f4be8aff030","b1f4a50cd694b159","a5849404d5e1d415","f8b78a37564747a2","31d0717c7d4e9685","755f8d467bd489c1","b65bb515b8df935d","5b8eaaf01acb00b3"];
