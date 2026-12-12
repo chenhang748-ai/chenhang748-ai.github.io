@@ -1,0 +1,100 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>商家后台 · 玩机资源库</title>
+<style>
+:root{--bg:#f4f5f7;--card:#fff;--ink:#16181c;--sub:#5f646d;--line:#e3e5ea;--ok:#0f7b3f;--warn:#a8791f;--no:#b02a2a;--acc:#0b62d6}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1113;--card:#1a1d21;--ink:#eceef2;--sub:#a3a8b1;--line:#2e3238}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,"PingFang SC",sans-serif;padding:16px 14px 40px}
+.w{max-width:640px;margin:0 auto}
+h1{font-size:21px;margin:0 0 3px}
+.sub{color:var(--sub);font-size:12.5px;margin:0 0 14px}
+.st{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:12px 0}
+.st div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 5px;text-align:center}
+.st b{display:block;font-size:18px}.st span{font-size:10.5px;color:var(--sub)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:11px 0}
+input{width:100%;padding:11px 13px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:15px;outline:0;font-family:ui-monospace,Menlo,monospace}
+input:focus{border-color:var(--acc)}
+.btn{border:0;border-radius:10px;padding:11px 16px;font-size:14px;font-weight:650;cursor:pointer;width:100%;margin-top:9px}
+.b1{background:var(--acc);color:#fff}.b2{background:#eaeef4;color:#16181c}.b3{background:#0f7b3f;color:#fff}
+.row{display:flex;align-items:center;gap:9px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.row:last-child{border:0}
+.mono{font-family:ui-monospace,Menlo,monospace;font-size:13px}
+.tag{border-radius:5px;padding:1px 7px;font-size:11px;font-weight:650}
+.t-ok{background:#e3f5e9;color:#0f7b3f}.t-wait{background:#fdf1d2;color:#8a6410}
+.hint{font-size:12px;color:var(--sub);line-height:1.7;margin:8px 0 0}
+.del{border:0;background:0;color:var(--no);font-size:12px;cursor:pointer;padding:4px}
+</style></head><body><div class="w">
+<h1>商家后台</h1>
+<p class="sub">记录订单、标记到账、算总收入 —— 数据只存这台手机</p>
+
+<div class="st">
+  <div><b id="s1">0</b><span>总订单</span></div>
+  <div><b id="s2" style="color:#8a6410">0</b><span>待到账</span></div>
+  <div><b id="s3" style="color:#0f7b3f">0</b><span>已到账</span></div>
+  <div><b id="s4" style="color:#0f7b3f">¥0</b><span>总收入</span></div>
+</div>
+
+<div class="box">
+  <b style="font-size:14px">记一笔订单</b>
+  <p class="hint">买家发来订单号，粘进来点「记录」。到账后在列表点「标到账」。</p>
+  <input id="ord" placeholder="DKK3S4KFSUZ 或 任意订单号" autocapitalize="characters" autocomplete="off">
+  <button class="btn b1" id="add">记录订单</button>
+</div>
+
+<div class="box">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+    <b style="font-size:14px">订单列表</b>
+    <button class="del" id="clear">清空全部</button>
+  </div>
+  <div id="list"></div>
+</div>
+
+<div class="box">
+  <b style="font-size:14px">对账方法</b>
+  <p class="hint">
+    1. 晚上打开支付宝/微信账单，按时间看收款记录<br>
+    2. 每条备注里有订单号的，在下面搜一下，能对上就是真单<br>
+    3. 对不上的订单号 = 白嫖，列表里点「删」剔掉<br>
+    4. 月底「已到账」的总数 × ¥1.99 = 这个月赚的
+  </p>
+</div>
+</div>
+
+<script>
+const KEY='dk_orders_v1';
+let O=JSON.parse(localStorage.getItem(KEY)||'[]');
+const $=s=>document.querySelector(s);
+function save(){localStorage.setItem(KEY,JSON.stringify(O));}
+function render(){
+  const ok=O.filter(x=>x.paid).length, wait=O.length-ok;
+  $('#s1').textContent=O.length;$('#s2').textContent=wait;$('#s3').textContent=ok;
+  $('#s4').textContent='¥'+(ok*1.99).toFixed(2);
+  if(!O.length){$('#list').innerHTML='<p class="hint">还没有记录</p>';return;}
+  $('#list').innerHTML=O.slice().reverse().map((x,i)=>{
+    const idx=O.indexOf(x);
+    return '<div class="row">'
+      +'<span class="mono" style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis">'+x.id+'</span>'
+      +'<span class="tag '+(x.paid?'t-ok':'t-wait')+'">'+(x.paid?'已到账':'待到账')+'</span>'
+      +'<button class="btn b2" style="width:auto;margin:0;padding:5px 9px;font-size:11.5px" data-i="'+idx+'" data-a="t">'+(x.paid?'改待':'标到账')+'</button>'
+      +'<button class="del" data-i="'+idx+'" data-a="d">删</button>'
+      +'</div>';
+  }).join('');
+}
+$('#add').onclick=()=>{
+  const v=$('#ord').value.trim().toUpperCase();
+  if(!v)return;
+  if(O.find(x=>x.id===v)){alert('这个订单号已经记过了');return;}
+  O.push({id:v,paid:false,t:Date.now()});save();render();
+  $('#ord').value='';$('#ord').focus();
+};
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-a]');if(!b)return;
+  const i=+b.dataset.i;
+  if(b.dataset.a==='t'){O[i].paid=!O[i].paid;save();render();}
+  else if(b.dataset.a==='d'){O.splice(i,1);save();render();}
+});
+$('#clear').onclick=()=>{if(confirm('清空所有订单记录？')){O=[];save();render();}};
+render();
+</script>
+</body></html>
