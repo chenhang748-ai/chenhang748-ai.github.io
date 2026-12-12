@@ -26,8 +26,10 @@ input{width:100%;padding:11px 13px;border-radius:12px;border:1px solid var(--lin
 .ch b.on{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
 .more{width:100%;padding:12px;border-radius:12px;border:1px dashed var(--line);background:0;color:var(--sub);font-size:13.5px;margin:12px 0}
 .sh{position:fixed;inset:0;background:#0007;z-index:50;display:none;align-items:flex-end}.sh.on{display:flex}
-.si{background:var(--card);width:100%;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:18px 16px calc(20px + env(safe-area-inset-bottom))}
-.si h3{margin:0 0 6px;font-size:18px}.hint{font-size:12.5px;color:var(--sub);line-height:1.7}
+.si{background:var(--card);width:100%;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:18px 16px calc(20px + env(safe-area-inset-bottom));position:relative}
+.si h3{margin:0 0 6px;font-size:18px;padding-right:36px}
+.x{position:absolute;right:12px;top:12px;width:32px;height:32px;border:0;border-radius:50%;background:var(--chip);color:var(--sub);font-size:17px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.hint{font-size:12.5px;color:var(--sub);line-height:1.7}
 .foot{color:var(--sub);font-size:11.5px;text-align:center;margin:22px 0 6px;line-height:1.8}
 h2.sec{font-size:16.5px;margin:24px 0 8px}
 .btn{border:0;border-radius:8px;padding:6px 0;font-size:11.5px;font-weight:650;cursor:pointer;white-space:nowrap;display:block;width:100%}
@@ -80,6 +82,7 @@ h2.sec{font-size:16.5px;margin:24px 0 8px}
 
 <div class="sh" id="pay">
   <div class="si">
+    <button class="x" data-x="pay">✕</button>
     <h3 id="ptitle">付款解锁</h3>
     <p class="hint" id="pdesc"></p>
     <div class="qrbox">
@@ -94,12 +97,12 @@ h2.sec{font-size:16.5px;margin:24px 0 8px}
       <button class="btn b2" style="width:80px;padding:11px 0" id="unlock">解锁</button>
     </div>
     <p class="hint" id="codemsg" style="color:#b02a2a;margin-top:8px"></p>
-    <div style="display:flex;gap:8px;margin-top:12px"><button class="btn b1" style="padding:12px 0" id="pclose">关闭</button></div>
   </div>
 </div>
 
 <div class="sh" id="codesh">
   <div class="si">
+    <button class="x" data-x="codesh">✕</button>
     <h3>输入激活码</h3>
     <p class="hint">付款后加微信 <b>18471797449</b> 拿码，一个码解锁全站。</p>
     <div class="codein">
@@ -107,7 +110,6 @@ h2.sec{font-size:16.5px;margin:24px 0 8px}
       <button class="btn b2" style="width:80px;padding:11px 0" id="unlock2">解锁</button>
     </div>
     <p class="hint" id="codemsg2" style="color:#b02a2a;margin-top:8px"></p>
-    <div style="display:flex;gap:8px;margin-top:12px"><button class="btn b1" style="padding:12px 0" id="cclose">关闭</button></div>
   </div>
 </div>
 
@@ -175,12 +177,14 @@ function more(){const s=pool.slice(shown,shown+40);
 $('#mo').onclick=more;
 $('#q').oninput=e=>{F.q=e.target.value.trim();pool=R.filter(mt);shown=0;$('#ls').innerHTML='';more();};
 const newOrder=()=>'DK'+Date.now().toString(36).toUpperCase().slice(-6)+Math.random().toString(36).slice(2,5).toUpperCase();
-document.addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;const r=R[+b.dataset.i];
+document.addEventListener('click',e=>{
+  const x=e.target.closest('button[data-x]');
+  if(x){document.getElementById(x.dataset.x).classList.remove('on');return;}
+  const b=e.target.closest('button[data-a]');if(!b)return;const r=R[+b.dataset.i];
   if(b.dataset.a==='buy'){$('#ptitle').textContent='购买：'+r.n;$('#pdesc').textContent='应付 ¥'+r.p;$('#pord').textContent=newOrder();$('#codemsg').textContent='';$('#pay').classList.add('on');}
   else if(b.dataset.a==='d'){window.open('go.html?f='+encodeURIComponent(r.n),'_blank');}});
+document.addEventListener('click',e=>{if(e.target.classList&&e.target.classList.contains('sh'))e.target.classList.remove('on');});
 $('#vbtn').onclick=()=>{if(VIP)return;$('#codemsg2').textContent='';$('#codesh').classList.add('on');};
-$('#cclose').onclick=()=>$('#codesh').classList.remove('on');
-$('#pclose').onclick=()=>$('#pay').classList.remove('on');
 $('#unlock').onclick=async()=>{const ok=await tryCode($('#codein').value);$('#codemsg').textContent=ok?'':'激活码不正确，检查后重试或联系客服';if(ok)$('#pay').classList.remove('on');};
 $('#unlock2').onclick=async()=>{const ok=await tryCode($('#codein2').value);$('#codemsg2').textContent=ok?'':'激活码不正确，检查后重试或联系客服';if(ok)$('#codesh').classList.remove('on');};
 draw();
